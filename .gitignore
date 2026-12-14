@@ -1,0 +1,16 @@
+# Documentos internos de sincronización y auditoría
+HANDOFF.md
+ANTIGRAVITY_AUDIT.md
+
+# Temporales, caché y sistema
+*.log
+*.tmp
+*.bak
+*.swp
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

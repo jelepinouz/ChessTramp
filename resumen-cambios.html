@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen de Cambios - ChessTramp</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+  code { background: #f4f4f4; padding: 2px 4px; border-radius: 3px; }
+  .section { margin-bottom: 2rem; padding: 1rem; background: #2a2825; border-radius: 8px; margin-top: 1rem; }
+  .section h2 { color: #7cb848; border-bottom: 1px solid #3d3b36; padding-bottom: 0.5rem; }
+  .change { margin: 0.5rem 0; padding: 0.5rem; background: #33312d; border-radius: 4px; }
+  .file { color: #5eb8af; font-family: "Cascadia Code", "Consolas", monospace; }
+</style>
+</head>
+<body>
+  <h1>Resumen de Cambios - ChessTramp</h1>
+  
+  <div class="section">
+    <h2>1. Cambiador de Tema (☀️ Editorial / 🌙 Torneo)</h2>
+    <div class="change">
+      <strong>Archivo:</strong> style.css, index.html, app.js<br>
+      <strong>Descripción:</strong> Agregado interruptor rápido de tema en la barra superior.<br>
+      <strong>Modo Editorial (☀️):</strong> Fondo marfil cálido (#FAF9F6), paneles blanco puro (#FFFFFF), texto negro tinta (#141413), acento verde bosque (#1E4D3B).<br>
+      <strong>Modo Torneo (🌙):</strong> Fondo carbón profundo con jerarquía tipográfica editorial, bordes nítidos 1px, contraste perfecto.<br>
+      <strong>Persistencia:</strong> Guardado en localStorage (`chesstramp.theme`).
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>2. Hero y Tarjetas de Nivel Revista</h2>
+    <div class="change">
+      <strong>Archivo:</strong> index.html, style.css<br>
+      <strong>Descripción:</strong> Rediseño del hero con estadísticas asimétricas (ELO 3,865 aperturas, Stockfish 19, partidas).<br>
+      <strong>Nuevas clases CSS:</strong> `.hero-stats-asymmetric`, `.stat-panel`<br>
+      <strong>Tarjetas de bot con insignias:</strong> `.insignia-card`, `.insignia-badge`, `.insignia-info`<br>
+      <strong>Contenido:</strong> 3 tarjetas de bot con Elo (2550 GM, 2100 MF, 1650 Experto), categoría y descripción breve.
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>3. Animaciones Estilizadas a 60 FPS</h2>
+    <div class="change">
+      <strong>Archivo:</strong> style.css<br>
+      <strong>Descripción:</strong> Principios de Emil Kowalski aplicados:<br>
+      <ul>
+        <li>Transiciones solo en `transform` y `opacity` (GPU-accelerated)</li>
+        <li>Evitar `transition: all` - especificar propiedades exactas</li>
+        <li>Easing `var(--ease-out)`: starts fast, feels responsive</li>
+        <li>Stagger animations de 30ms entre elementos de vista</li>
+        <li>Botones con `:active` scale(0.97) para retroalimentación táctil</li>
+        <li>Reducir movimiento en `prefers-reduced-motion: reduce`</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>4. Verificación Obligatoria</h2>
+    <div class="change">
+      <strong>Comando:</strong> `node -c app.js`<br>
+      <strong>Resultado:</strong> ✅ Sin errores de sintaxis (exit code 0)
+    </div>
+  </div>
+
+  <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #3d3b36; color: #8f8b83;">
+    <p>ChessTramp · Laboratorio Táctico &amp; Variantes · Actualizado diciembre 2026</p>
+  </footer>
+</body>
+</html>

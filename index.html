@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0A0D0B">
+<meta name="description" content="ChessTramp · Laboratorio Táctico & Variantes. Entrena, juega y analiza ajedrez con Stockfish, 100% local.">
+<title>ChessTramp · Laboratorio Táctico & Variantes</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tournament-mode">
+<div id="boot-overlay" class="boot-overlay">
+  <img src="logo.svg" alt="" class="boot-logo">
+  <div class="boot-title">ChessTramp</div>
+  <div class="boot-sub">Laboratorio Táctico &amp; Variantes</div>
+  <div class="boot-loader"><span></span></div>
+  <div class="boot-status" id="boot-status">Iniciando sistemas…</div>
+</div>
+
+<div id="app" class="app">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-view-link="home" aria-label="ChessTramp" title="ChessTramp">
+      <img src="logo.svg" alt="ChessTramp" class="brand-logo">
+      <div class="brand-text">
+        <strong>ChessTramp</strong>
+        <span>Laboratorio Táctico</span>
+      </div>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <button class="nav-item active" data-view-link="home" title="Inicio"><span class="nav-ico">◆</span><span class="nav-label">Inicio</span></button>
+      <button class="nav-item" data-view-link="play" title="Jugar"><span class="nav-ico">♞</span><span class="nav-label">Jugar</span><span class="nav-badge" id="nav-cloud-dot"></span></button>
+      <button class="nav-item" data-view-link="puzzles" title="Puzzles"><span class="nav-ico">✧</span><span class="nav-label">Puzzles</span></button>
+      <button class="nav-item" data-view-link="variants" title="Variantes"><span class="nav-ico">⌘</span><span class="nav-label">Variantes</span></button>
+      <button class="nav-item" data-view-link="openings" title="Aperturas"><span class="nav-ico">📖</span><span class="nav-label">Aperturas</span></button>
+      <button class="nav-item" data-view-link="analysis" title="Analizar PGN"><span class="nav-ico">⌕</span><span class="nav-label">Analizar PGN</span></button>
+      <button class="nav-item" data-view-link="friends" title="Amigos"><span class="nav-ico">♜</span><span class="nav-label">Amigos</span></button>
+      <button class="nav-item" data-view-link="ranking" title="Ranking"><span class="nav-ico">♛</span><span class="nav-label">Ranking</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="mini-profile" id="mini-profile" title="Mi perfil">
+        <div class="avatar" id="mini-avatar">CT</div>
+        <div class="mini-meta">
+          <strong id="mini-name">Invitado</strong>
+          <span><b id="mini-elo">1200</b> Elo · Local</span>
+        </div>
+      </button>
+      <div class="engine-pill" id="engine-pill" title="Estado del motor"><span class="dot"></span><span id="engine-pill-text">Stockfish · cargando</span></div>
+    </div>
+  </aside>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="btn-menu" aria-label="Menú">☰</button>
+        <div>
+          <h1 id="page-title">Inicio</h1>
+          <p id="page-subtitle">Tu laboratorio de ajedrez, sin ruido y sin conexión.</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="chip chip-muted" id="btn-sound" title="Sonido">Sonido</button>
+        <button class="chip chip-muted" id="btn-cloud">Local</button>
+        <button type="button" class="chip chip-muted" id="btn-theme" aria-label="Cambiar tema" title="Cambiar a modo Editorial">🌙 Torneo</button>
+        <button class="profile-chip" id="btn-profile">
+          <span class="avatar sm" id="top-avatar">CT</span>
+          <span id="top-name">Invitado</span>
+          <span class="elo-tag" id="top-elo">1200</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="views" id="views">
+
+      <!-- ================= HOME ================= -->
+      <section class="view active view-stagger" id="view-home">
+        <div class="hero panel">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> STOCKFISH 19 · 100% LOCAL</div>
+            <h2>Entrena la <span class="grad">trampa</span>.<br>Domina la variante.</h2>
+            <p>Puzzles con Elo, bots con personalidad, salas 1vs1, constructor de líneas y análisis de PGN con motor real. Todo en tu navegador.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view-link="play">Jugar ahora</button>
+              <button class="btn btn-ghost" data-view-link="puzzles">Puzzle del día</button>
+              <button class="btn btn-ghost" data-view-link="analysis">Analizar partida</button>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="logo.svg" alt="Logo ChessTramp" class="hero-logo">
+            <div class="hero-orbit orbit-1"></div>
+            <div class="hero-orbit orbit-2"></div>
+            <div class="hero-tag"><span>8 bots</span> · 80 puzzles · Elo K=32</div>
+          </div>
+          <div class="hero-stats-asymmetric">
+            <div class="stat-panel">
+              <div class="stat-value" id="hero-stat-openings">3,865</div>
+              <div class="stat-label">APERTURAS ECO</div>
+            </div>
+            <div class="stat-panel">
+              <div class="stat-value" id="hero-stat-version">19.0</div>
+              <div class="stat-label">STOCKFISH WASM</div>
+            </div>
+            <div class="stat-panel">
+              <div class="stat-value" id="hero-stat-bots">8</div>
+              <div class="stat-label">BOTS CON ELO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat panel">
+            <div class="stat-label">ELO RÁPIDO</div>
+            <div class="stat-value" id="stat-elo">1200</div>
+            <div class="stat-foot" id="stat-record">0V · 0D · 0E</div>
+          </div>
+          <div class="stat panel">
+            <div class="stat-label">ELO PUZZLES</div>
+            <div class="stat-value" id="stat-puzzle-elo">1000</div>
+            <div class="stat-foot" id="stat-puzzles">0 resueltos</div>
+          </div>
+          <div class="stat panel">
+            <div class="stat-label">RACHA ACTUAL</div>
+            <div class="stat-value" id="stat-streak">0</div>
+            <div class="stat-foot" id="stat-best-streak">Mejor: 0</div>
+          </div>
+          <div class="stat panel">
+            <div class="stat-label">PARTIDAS</div>
+            <div class="stat-value" id="stat-games">0</div>
+            <div class="stat-foot">vs bots y amigos</div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="panel daily-card">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">PUZZLE DIARIO</div>
+                <h3 id="daily-title">Táctica del día</h3>
+              </div>
+              <span class="tag" id="daily-rating">—</span>
+            </div>
+            <div class="daily-body">
+              <div class="mini-board" id="daily-board" aria-label="Mini tablero del puzzle diario"></div>
+              <div class="daily-info">
+                <p id="daily-desc">Carga el puzzle diario de Lichess o usa el banco local de 80 tácticas.</p>
+                <div class="row gap">
+                  <button class="btn btn-primary sm" id="btn-daily-start">Resolver</button>
+                  <button class="btn btn-ghost sm" id="btn-daily-load">Actualizar</button>
+                </div>
+                <small id="daily-source">Fuente: Lichess / banco local</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">RIVALES</div><h3>Bots con personalidad</h3></div>
+              <button class="link-btn" data-view-link="play">Ver todos</button>
+            </div>
+            <div class="bot-strip" id="home-bots"></div>
+            <div class="bot-insignias-asymmetric">
+              <div class="insignia-card">
+                <div class="insignia-badge" style="--bot:#7cb848;">♞</div>
+                <div class="insignia-info">
+                  <div class="insignia-elo">2550</div>
+                  <div class="insignia-cat">Gran Maestro</div>
+                  <div class="insignia-desc">Bot agresivo, 1.e4 e5</div>
+                </div>
+              </div>
+              <div class="insignia-card">
+                <div class="insignia-badge" style="--bot:#d4a555;">♟︎</div>
+                <div class="insignia-info">
+                  <div class="insignia-elo">2100</div>
+                  <div class="insignia-cat">Maestro FIDE</div>
+                  <div class="insignia-desc">Bot posiciónal, 1.d4 d5</div>
+                </div>
+              </div>
+              <div class="insignia-card">
+                <div class="insignia-badge" style="--bot:#d6685d;">♟︎</div>
+                <div class="insignia-info">
+                  <div class="insignia-elo">1650</div>
+                  <div class="insignia-cat">Experto</div>
+                  <div class="insignia-desc">Bot táctico, variantes agresivas</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">ÚLTIMAS</div><h3>Partidas recientes</h3></div></div>
+            <div class="recent-list" id="home-recent"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">ATAJOS</div><h3>Flujo de entrenamiento</h3></div></div>
+            <div class="quick-grid">
+              <button class="quick-card" data-view-link="variants"><span>⌘</span><b>Crear variante</b><small>Guarda tu línea y entrénala</small></button>
+              <button class="quick-card" data-view-link="analysis"><span>⌕</span><b>Revisar PGN</b><small>Blunders, flechas y evaluación</small></button>
+              <button class="quick-card" data-view-link="friends"><span>♜</span><b>Agregar amigo</b><small>Código, salas privadas y Elo</small></button>
+              <button class="quick-card" data-view-link="ranking"><span>♛</span><b>Ranking</b><small>Top global y local</small></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PLAY ================= -->
+      <section class="view stage" id="view-play">
+        <div class="stage-head">
+          <div class="segmented" id="play-tabs">
+            <button class="seg active" data-play-tab="bot"><span>♞</span> vs Stockfish</button>
+            <button class="seg" data-play-tab="online"><span>♜</span> Online 1vs1</button>
+          </div>
+        </div>
+
+        <div class="stage-body">
+          <div class="board-area" id="game-panel">
+            <div class="player-row top" id="game-top-player">
+              <span class="avatar sm" id="game-top-avatar">SF</span>
+              <div class="player-meta"><strong id="game-top-name">Stockfish</strong><small id="game-top-sub">Bot · 1100</small></div>
+              <div class="clock" id="game-top-clock">—</div>
+            </div>
+            <div class="board-line">
+              <div class="eval-col">
+                <div class="eval-bar" id="game-eval-bar">
+                  <div class="eval-black"></div>
+                  <div class="eval-white" id="game-eval-white"></div>
+                </div>
+                <div class="eval-score" id="game-eval-score">0.0</div>
+              </div>
+              <div class="board-frame">
+                <div id="game-board" class="ct-board" aria-label="Tablero de juego"></div>
+                <div class="board-status hidden" id="game-board-status"></div>
+              </div>
+            </div>
+            <div class="player-row bottom" id="game-bottom-player">
+              <span class="avatar sm" id="game-bottom-avatar">CT</span>
+              <div class="player-meta"><strong id="game-bottom-name">Tú</strong><small id="game-bottom-sub">Blancas</small></div>
+              <div class="clock" id="game-bottom-clock">—</div>
+            </div>
+          </div>
+
+          <aside class="side-column">
+            <div class="panel side-config" id="play-bot-config">
+              <div class="side-head">
+                <span class="eyebrow">ELIGE TU RIVAL</span>
+                <span class="tag" id="bot-selected-tag">Club 1100</span>
+              </div>
+              <div class="bot-grid" id="bot-grid"></div>
+              <div class="config-row">
+                <label class="field"><span>Color</span>
+                  <select id="bot-color">
+                    <option value="w">Blancas</option>
+                    <option value="b">Negras</option>
+                    <option value="random">Aleatorio</option>
+                  </select>
+                </label>
+                <label class="field"><span>Ritmo</span>
+                  <select id="bot-time">
+                    <option value="0">Sin reloj</option>
+                    <option value="180|2">3+2</option>
+                    <option value="600|0">10+0</option>
+                    <option value="900|10">15+10</option>
+                  </select>
+                </label>
+                <label class="field"><span>Flechas</span>
+                  <select id="bot-hints">
+                    <option value="1">Sí</option>
+                    <option value="0">No</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-primary block" id="btn-start-bot">Empezar partida</button>
+            </div>
+
+            <div class="panel side-config hidden" id="play-online-config">
+              <div class="side-head">
+                <span class="eyebrow">SALA PRIVADA</span>
+                <span class="tag" id="online-mode-tag">Local</span>
+              </div>
+              <div class="online-forms">
+                <div class="online-box">
+                  <h4>Crear sala</h4>
+                  <div class="config-row two">
+                    <label class="field"><span>Ritmo</span>
+                      <select id="room-time">
+                        <option value="180|2">3+2</option>
+                        <option value="600|0" selected>10+0</option>
+                        <option value="900|10">15+10</option>
+                      </select>
+                    </label>
+                    <label class="field"><span>Tu color</span>
+                      <select id="room-color"><option value="w">Blancas</option><option value="b">Negras</option><option value="random">Aleatorio</option></select>
+                    </label>
+                  </div>
+                  <button class="btn btn-primary sm block" id="btn-create-room">Crear sala privada</button>
+                  <div class="room-code-box hidden" id="room-code-box">
+                    <span>Código de sala</span><strong id="room-code">------</strong>
+                    <button class="btn btn-ghost xs" id="btn-copy-room">Copiar</button>
+                  </div>
+                  <small id="online-help">Firebase no configurado: el modo online se activa pegando tus claves en firebase-config.js.</small>
+                </div>
+                <div class="online-box">
+                  <h4>Unirse a sala</h4>
+                  <label class="field"><span>Código de 6 caracteres</span><input id="join-room-code" maxlength="6" placeholder="ABC123" autocomplete="off"></label>
+                  <button class="btn btn-primary sm block" id="btn-join-room">Entrar a la sala</button>
+                  <div class="divider"></div>
+                  <h4>Amigos conectados</h4>
+                  <div class="friend-mini-list" id="online-friends"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel side-moves">
+              <div class="game-side-head">
+                <div><div class="eyebrow">MOVIMIENTOS</div><h3 id="game-mode-title">Partida vs bot</h3></div>
+                <span class="tag" id="game-status-tag">Listo</span>
+              </div>
+              <div class="moves-head"><span></span><span>Blancas</span><span>Negras</span></div>
+              <div class="moves-scroll" id="game-moves"><div class="empty-note">Empieza una partida para ver los movimientos.</div></div>
+              <div class="engine-readout">
+                <div><span class="dot"></span> <b id="game-engine-label">Stockfish 19 Lite</b></div>
+                <small id="game-engine-line">Esperando posición…</small>
+              </div>
+              <div class="game-note" id="game-note">Consejo: activa las flechas para ver la mejor jugada del motor.</div>
+              <div class="game-controls">
+                <button class="btn btn-ghost sm" id="btn-game-new">Nueva</button>
+                <button class="btn btn-ghost sm" id="btn-game-flip">Voltear</button>
+                <button class="btn btn-ghost sm" id="btn-game-hint">Sugerencia</button>
+                <button class="btn btn-ghost sm" id="btn-game-resign">Rendirse</button>
+                <button class="btn btn-ghost sm" id="btn-game-copy">PGN</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= PUZZLES ================= -->
+      <section class="view stage" id="view-puzzles">
+        <div class="stage-body">
+          <div class="board-area puzzle-board-area">
+            <div class="player-row compact">
+              <span class="avatar sm" id="pz-opp-avatar">?</span>
+              <div class="player-meta"><strong id="pz-opp-name">Rival</strong><small id="pz-opp-sub">Táctica</small></div>
+              <span class="tag" id="pz-turn-tag">Blancas juegan</span>
+            </div>
+            <div class="board-line">
+              <div class="board-frame puzzle-frame">
+                <div id="puzzle-board" class="ct-board" aria-label="Tablero de puzzles"></div>
+                <div class="board-status hidden" id="puzzle-board-status"></div>
+              </div>
+            </div>
+            <div class="puzzle-board-foot">
+              <div class="puzzle-feedback" id="puzzle-feedback">Encuentra la mejor jugada.</div>
+              <div class="row gap">
+                <button class="btn btn-ghost sm" id="btn-puzzle-hint">Pista</button>
+                <button class="btn btn-ghost sm" id="btn-puzzle-solution">Ver solución</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-column">
+            <div class="panel side-block">
+              <div class="puzzle-stats">
+                <div class="pill-stat"><span>ELO</span><b id="pz-elo">1000</b></div>
+                <div class="pill-stat"><span>RACHA</span><b id="pz-streak">0</b></div>
+                <div class="pill-stat"><span>MEJOR</span><b id="pz-best">0</b></div>
+                <div class="pill-stat"><span>RESUELTOS</span><b id="pz-solved">0</b></div>
+              </div>
+              <div class="puzzle-filters">
+                <select id="puzzle-theme" aria-label="Tema">
+                  <option value="all">Todos los temas</option>
+                  <option value="mateIn1">Mate en 1</option>
+                  <option value="mateIn2">Mate en 2</option>
+                  <option value="hangingPiece">Pieza colgada</option>
+                  <option value="pin">Clavada</option>
+                  <option value="fork">Horquilla</option>
+                  <option value="skewer">Rayos X / skewer</option>
+                  <option value="discoveredAttack">Ataque descubierto</option>
+                  <option value="advantage">Ventaja</option>
+                </select>
+                <select id="puzzle-level" aria-label="Dificultad">
+                  <option value="all">Cualquier nivel</option>
+                  <option value="easy">Fácil (&lt;1100)</option>
+                  <option value="mid">Medio (1100–1500)</option>
+                  <option value="hard">Difícil (&gt;1500)</option>
+                </select>
+                <button class="btn btn-primary sm block" id="btn-next-puzzle">Siguiente puzzle</button>
+              </div>
+              <div class="divider"></div>
+              <div class="panel-head tight">
+                <div><h3 id="pz-title">Puzzle #1</h3></div>
+                <span class="tag" id="pz-rating">1200</span>
+              </div>
+              <div class="pz-theme-row" id="pz-themes"></div>
+              <div class="pz-progress"><div class="pz-progress-fill" id="pz-progress"></div></div>
+              <div class="pz-moves" id="pz-moves"></div>
+              <div class="pz-daily" id="pz-daily">
+                <div><div class="eyebrow">RETO DIARIO</div><b id="pz-daily-title">Puzzle diario de Lichess</b><small id="pz-daily-sub">Se actualiza cada día.</small></div>
+                <button class="btn btn-ghost xs" id="btn-pz-daily">Cargar</button>
+              </div>
+              <div class="pz-tip">Posiciones reales de la base pública de Lichess (CC0). Empieza siempre con el lado que mueve.</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= VARIANTS ================= -->
+      <section class="view stage" id="view-variants">
+        <div class="stage-body">
+          <div class="board-area variant-board-area">
+            <div class="player-row compact">
+              <div class="player-meta"><strong id="variant-editor-title">Nueva variante</strong><small>Constructor de líneas</small></div>
+              <span class="tag" id="variant-color-tag">Blancas</span>
+            </div>
+            <div class="board-line">
+              <div class="eval-col">
+                <div class="eval-bar" id="variant-eval-bar">
+                  <div class="eval-black"></div>
+                  <div class="eval-white" id="variant-eval-white"></div>
+                </div>
+                <div class="eval-score" id="variant-eval-score">0.0</div>
+              </div>
+              <div class="board-frame">
+                <div id="variant-board" class="ct-board" aria-label="Tablero del constructor"></div>
+              </div>
+            </div>
+            <div class="variant-capture">
+              <div class="variant-move-input">
+                <input id="variant-moves" placeholder="1. d4 d5 2. Bf4 Nf6 …" autocomplete="off">
+                <button class="btn btn-ghost sm" id="btn-variant-apply">Aplicar</button>
+                <button class="btn btn-ghost sm" id="btn-variant-reset">Reiniciar</button>
+              </div>
+              <div class="variant-record-list" id="variant-record-list"><div class="empty-note">Haz jugadas en el tablero o pega una línea SAN.</div></div>
+            </div>
+          </div>
+
+          <aside class="side-column scrollable">
+            <div class="panel">
+              <div class="side-head"><span class="eyebrow">TRAMPAS &amp; LÍNEAS</span></div>
+              <div class="form-grid">
+                <label class="field"><span>Nombre</span><input id="variant-name" placeholder="Ej: Londres · ataque con Ce5" maxlength="60"></label>
+                <label class="field"><span>Apertura</span>
+                  <select id="variant-opening">
+                    <option>Sistema Londres</option>
+                    <option>Defensa Caro-Kann</option>
+                    <option>Defensa Eslava</option>
+                    <option>Apertura Italiana</option>
+                    <option>Siciliana Najdorf</option>
+                    <option>Defensa Francesa</option>
+                    <option>Gambito de Dama</option>
+                    <option>Personalizada</option>
+                  </select>
+                </label>
+                <label class="field"><span>Lado</span>
+                  <select id="variant-side"><option value="w">Blancas</option><option value="b">Negras</option></select>
+                </label>
+                <label class="field"><span>Dificultad</span>
+                  <select id="variant-diff"><option>Fácil</option><option>Media</option><option>Difícil</option></select>
+                </label>
+              </div>
+              <textarea id="variant-notes" rows="2" placeholder="Notas, ideas o trampa a memorizar…"></textarea>
+              <div class="row gap wrap">
+                <button class="btn btn-primary sm" id="btn-save-variant">Guardar</button>
+                <button class="btn btn-ghost sm" id="btn-new-variant">Limpiar</button>
+                <button class="btn btn-ghost sm" id="btn-import-variants">Importar</button>
+                <button class="btn btn-ghost sm" id="btn-export-variants">Exportar</button>
+                <input type="file" id="variant-file" accept=".json,application/json" class="hidden">
+              </div>
+            </div>
+
+            <div class="panel trainer-panel hidden" id="variant-trainer">
+              <div class="panel-head tight">
+                <div><div class="eyebrow">MODO ENTRENADOR</div><h3 id="trainer-title">Entrenando</h3></div>
+                <span class="tag" id="trainer-progress">0 / 0</span>
+              </div>
+              <div class="board-frame small-frame">
+                <div id="trainer-board" class="ct-board" aria-label="Tablero de entrenamiento"></div>
+              </div>
+              <div class="trainer-feedback" id="trainer-feedback">Repite la línea desde el inicio.</div>
+              <div class="row gap wrap">
+                <button class="btn btn-ghost sm" id="btn-trainer-hint">Pista</button>
+                <button class="btn btn-ghost sm" id="btn-trainer-restart">Reiniciar</button>
+                <button class="btn btn-ghost sm" id="btn-trainer-close">Cerrar</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head tight"><div><div class="eyebrow">MIS LÍNEAS</div><h3 id="variant-count">0 variantes</h3></div></div>
+              <div class="variant-list" id="variant-list"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= OPENINGS ================= -->
+      <section class="view stage" id="view-openings">
+        <div class="stage-body">
+          <div class="board-area">
+            <div class="player-row compact">
+              <div class="player-meta"><strong id="opening-preview-name">Selecciona una apertura</strong><small id="opening-preview-eco">ECO —</small></div>
+              <span class="tag" id="opening-preview-family">Libro</span>
+            </div>
+            <div class="board-line">
+              <div class="board-frame">
+                <div id="opening-board" class="ct-board" aria-label="Tablero de apertura"></div>
+              </div>
+            </div>
+            <div class="variant-capture">
+              <div class="variant-move-input">
+                <input id="opening-moves-display" readonly placeholder="Movimientos de la apertura…" autocomplete="off">
+                <button class="btn btn-ghost sm" id="btn-opening-book">📖 Libro</button>
+                <button class="btn btn-primary sm" id="btn-opening-play">Jugar esta línea</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="side-column scrollable">
+            <div class="panel">
+              <div class="panel-head">
+                <div><div class="eyebrow">EXPLORADOR ECO</div><h3>Libro de Aperturas</h3></div>
+                <span class="tag" id="openings-count">0 aperturas</span>
+              </div>
+              <div class="form-grid">
+                <input id="openings-search" placeholder="Buscar por nombre, ECO o jugadas…" autocomplete="off">
+                <select id="openings-family-filter">
+                  <option value="all">Todas las familias</option>
+                  <option value="Flank">Flanco (A00-A39)</option>
+                  <option value="Open">Abiertas (1.e4 e5)</option>
+                  <option value="Semi-Open">Semi-Abiertas (1.e4 otras)</option>
+                  <option value="Closed">Cerradas (1.d4 d5)</option>
+                  <option value="Semi-Closed">Semi-Cerradas (1.d4 otras)</option>
+                  <option value="Indian">Indias (1.d4 Nf6)</option>
+                </select>
+              </div>
+              <div class="variant-list" id="openings-list" style="max-height: 420px; overflow-y: auto;"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= ANALYSIS ================= -->
+      <section class="view stage" id="view-analysis">
+        <div class="stage-body">
+          <div class="board-area analysis-board-area">
+            <div class="player-row compact">
+              <div class="player-meta"><strong>Visor y analizador PGN</strong><small>Stockfish 19 · línea principal</small></div>
+              <span class="tag" id="analysis-depth">Stockfish · d14</span>
+            </div>
+            <div class="board-line">
+              <div class="eval-col">
+                <div class="eval-bar" id="an-eval-bar">
+                  <div class="eval-black"></div>
+                  <div class="eval-white" id="an-eval-white"></div>
+                </div>
+                <div class="eval-score" id="an-eval-score">0.0</div>
+              </div>
+              <div class="board-frame">
+                <div id="analysis-board" class="ct-board" aria-label="Tablero de análisis"></div>
+              </div>
+            </div>
+            <div class="analysis-controls">
+              <button class="btn btn-ghost sm" id="btn-an-first" title="Inicio">«</button>
+              <button class="btn btn-ghost sm" id="btn-an-prev" title="Anterior">‹</button>
+              <span class="ply-counter" id="an-ply">0 / 0</span>
+              <button class="btn btn-ghost sm" id="btn-an-next" title="Siguiente">›</button>
+              <button class="btn btn-ghost sm" id="btn-an-last" title="Final">»</button>
+              <button class="btn btn-ghost sm" id="btn-an-flip">Voltear</button>
+              <button class="btn btn-ghost sm" id="btn-an-hint">Mejor jugada</button>
+            </div>
+          </div>
+
+          <aside class="side-column scrollable">
+            <div class="panel">
+              <div class="side-head"><span class="eyebrow">REVISIÓN DE PARTIDA</span></div>
+              <textarea id="pgn-input" rows="4" placeholder="Pega aquí un PGN de chess.com, Lichess o cualquier otra plataforma…"></textarea>
+              <div class="row gap wrap">
+                <button class="btn btn-primary sm" id="btn-load-pgn">Cargar PGN</button>
+                <label class="btn btn-ghost sm file-btn">Subir .pgn<input type="file" id="pgn-file" accept=".pgn,text/plain"></label>
+                <button class="btn btn-ghost sm" id="btn-pgn-example">Ejemplo</button>
+                <button class="btn btn-ghost sm" id="btn-analyze-all">Analizar todo</button>
+              </div>
+              <div class="divider"></div>
+              <div class="panel-head tight">
+                <div><div class="eyebrow">MOVIMIENTOS</div><h3 id="analysis-title">Sin partida</h3></div>
+              </div>
+              <div class="an-summary" id="an-summary"></div>
+              <div class="moves-scroll tall" id="analysis-moves"><div class="empty-note">Carga un PGN para empezar.</div></div>
+              <div class="analysis-legend">
+                <span><b class="q-blunder">??</b> Blunder</span>
+                <span><b class="q-mistake">?</b> Error</span>
+                <span><b class="q-inaccuracy">?!</b> Imprecisión</span>
+                <span><b class="q-best">★</b> Mejor</span>
+              </div>
+              <div class="engine-readout">
+                <div><span class="dot"></span> <b>Línea del motor</b></div>
+                <small id="an-engine-line">Carga una posición…</small>
+              </div>
+              <div class="hanging-box">
+                <div class="eyebrow">PIEZAS SIN DEFENSA</div>
+                <div id="hanging-list" class="hanging-list">—</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= FRIENDS ================= -->
+      <section class="view" id="view-friends">
+        <div class="friends-layout">
+          <div class="panel profile-card">
+            <div class="profile-banner"></div>
+            <div class="profile-main">
+              <div class="avatar xl" id="profile-avatar">CT</div>
+              <div class="profile-info">
+                <h3 id="profile-name">Invitado</h3>
+                <p id="profile-username">@invitado</p>
+                <div class="row gap wrap">
+                  <span class="tag" id="profile-code-tag">Código: ------</span>
+                  <span class="tag" id="profile-mode-tag">Modo local</span>
+                  <span class="tag" id="profile-elo-tag">1200 Elo</span>
+                </div>
+              </div>
+              <div class="profile-actions">
+                <button class="btn btn-ghost sm" id="btn-edit-profile">Editar perfil</button>
+                <button class="btn btn-ghost sm" id="btn-copy-code">Copiar código</button>
+              </div>
+            </div>
+            <div class="profile-stats">
+              <div><span>Partidas</span><b id="profile-games">0</b></div>
+              <div><span>Victorias</span><b id="profile-wins">0</b></div>
+              <div><span>Derrotas</span><b id="profile-losses">0</b></div>
+              <div><span>Puzzles</span><b id="profile-puzzles">0</b></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">COMUNIDAD</div><h3>Agregar amigo</h3></div></div>
+            <div class="friend-add">
+              <input id="friend-code-input" maxlength="6" placeholder="Código de amigo (ej. A1B2C3)" autocomplete="off">
+              <button class="btn btn-primary sm" id="btn-add-friend">Agregar</button>
+            </div>
+            <div class="divider"></div>
+            <div class="friend-list" id="friend-list"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><div><div class="eyebrow">TOP</div><h3>Ranking Elo</h3></div></div>
+            <div class="ranking-list" id="friends-ranking"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= RANKING ================= -->
+      <section class="view" id="view-ranking">
+        <div class="ranking-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <div><div class="eyebrow">CLASIFICACIÓN</div><h3>Ranking global</h3></div>
+              <span class="tag" id="ranking-status">Modo local</span>
+            </div>
+            <div class="ranking-hero">
+              <div class="rank-podium" id="rank-podium"></div>
+            </div>
+            <div class="ranking-table" id="global-ranking"></div>
+          </div>
+          <div class="panel ranking-side">
+            <h3>Elo K=32</h3>
+            <p class="muted">Cada partida actualiza tu Elo con la fórmula clásica. Los bots también tienen Elo real configurado con <code>UCI_LimitStrength</code> y <code>Skill Level</code>.</p>
+            <div class="elo-formula">R' = R + K · (S − E)</div>
+            <div class="stat-line"><span>Jugador local</span><b id="local-rank-elo">1200</b></div>
+            <div class="stat-line"><span>Puesto estimado</span><b id="local-rank-pos">—</b></div>
+            <div class="stat-line"><span>Partidas computadas</span><b id="local-rank-games">0</b></div>
+            <div class="divider"></div>
+            <h3>Bots de referencia</h3>
+            <div class="bot-ranking" id="bot-ranking"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>ChessTramp · Laboratorio Táctico &amp; Variantes</span>
+      <span>Stockfish 19 Lite · chess.js · datos Lichess CC0</span>
+    </footer>
+  </div>
+</div>
+
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+<div id="modal-root" class="modal-root hidden" aria-hidden="true"></div>
+
+<script src="lib/chess.js"></script>
+<script src="data/puzzles.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
